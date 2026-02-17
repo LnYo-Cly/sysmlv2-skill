@@ -13,12 +13,12 @@ Optional: refresh bundled runtime from source:
 bash scripts/setup_official_validator.sh
 ```
 
-Default refresh source is pinned to `https://github.com/LnYo-Cly/sysmlv2-validator` at commit `1138118afd771d566723c4cd5706a686a6b027fc`.
+Default refresh source is `https://github.com/LnYo-Cly/sysmlv2-validator`.
 Use custom source repository/revision when refreshing:
 
 ```bash
 SYSML_V2_VALIDATOR_REPO=https://github.com/LnYo-Cly/sysmlv2-validator \
-SYSML_V2_VALIDATOR_REF=1138118afd771d566723c4cd5706a686a6b027fc \
+SYSML_V2_VALIDATOR_REF=main \
 SYSML_V2_VALIDATOR_BACKUP_KEEP=1 \
 SYSML_V2_KEEP_BUILD_SRC=0 \
 bash scripts/setup_official_validator.sh

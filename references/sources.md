@@ -1,37 +1,94 @@
 # Sources and Upstream References
 
-Checked on 2026-02-16.
+Checked on 2026-02-17.
 
-## Primary Repositories
+## How to Use This File
 
-- Skill default validator source (pinned):
+Each source below includes:
+
+- Purpose: why this source matters.
+- Start paths: exact entry points (not only repo root).
+- Use in this skill: where to apply it (syntax, examples, validator behavior, maintenance).
+
+## 1) Skill Default Validator Source
+
+- URL:
   - https://github.com/LnYo-Cly/sysmlv2-validator
-  - pinned default revision in refresh script: `1138118afd771d566723c4cd5706a686a6b027fc`
-- Upstream reference validator implementation (inspiration):
+- Purpose:
+  - Default runtime source used by `scripts/setup_official_validator.sh`.
+- Start paths:
+  - `README.md`
+  - `validate-sysml`
+  - `scripts/build.sh`
+  - `src/`
+- Use in this skill:
+  - Runtime refresh behavior, wrapper expectations, and validator execution semantics.
+
+## 2) Upstream Reference Validator (Inspiration)
+
+- URL:
   - https://github.com/DeciSym/sysmlv2-validator
-- SysML v2 release artifacts and libraries:
+- Purpose:
+  - Architectural and implementation reference for official-validator integration style.
+- Start paths:
+  - `README.md`
+  - `validate-sysml`
+  - `src/`
+- Use in this skill:
+  - Cross-checking implementation ideas and migration options.
+
+## 3) SysML v2 Release Artifacts and Libraries
+
+- URL:
   - https://github.com/Systems-Modeling/SysML-v2-Release
-- SysML v2 pilot implementation:
+- Purpose:
+  - Canonical grammar artifacts, examples, and library assets.
+- Start paths:
+  - `bnf/SysML-textual-bnf.kebnf`
+  - `bnf/KerML-textual-bnf.kebnf`
+  - `sysml/src/examples/`
+  - `sysml.library/`
+- Use in this skill:
+  - Syntax reference grounding, example curation, and bundled library maintenance.
+
+## 4) SysML v2 Pilot Implementation
+
+- URL:
   - https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation
+- Purpose:
+  - Official Pilot toolchain context and runtime behavior reference.
+- Start paths:
+  - `README.adoc`
+  - `sysml.library/`
+  - `org.omg.sysml.xtext/`
+  - `org.omg.kerml.xtext/`
+- Use in this skill:
+  - Interpreting official diagnostics and aligning validation expectations.
 
-## Official Specifications and Grammar Resources
+## 5) OMG Specification Entry Points
 
-- OMG SysML v2 standard page:
+- URL:
   - https://www.omg.org/spec/SysML
-- SysML v2 textual notation grammar (`SysML-textual-bnf.kebnf`) in release repo:
-  - https://github.com/Systems-Modeling/SysML-v2-Release/tree/master/bnf
-- KerML textual grammar (`KerML-textual-bnf.kebnf`) in release repo:
-  - https://github.com/Systems-Modeling/SysML-v2-Release/tree/master/bnf
+- Purpose:
+  - Standards authority reference.
+- Start paths:
+  - SysML v2 specification entry page
+- Use in this skill:
+  - Normative language for conformance discussions.
 
-## Practical Documentation
+## 6) Practical Documentation
 
-- SysML v2 release README:
+- SysML v2 Release README:
   - https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/README.md
-- SysML v2 pilot implementation README:
+- SysML v2 Pilot README:
   - https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/blob/master/README.adoc
+- Use in this skill:
+  - Installation context, repository orientation, and update checks.
 
-## Notes for Skill Maintainers
+## Maintenance Notes
 
-- Bundled standard library content in this skill comes from `SysML-v2-Release/sysml.library`.
-- If upstream grammar or library changes, refresh `assets/sysml-library/` and run:
-  - `python3 scripts/rebuild_library_index.py`
+- Bundled standard-library content in this skill comes from `SysML-v2-Release/sysml.library`.
+- When grammar/library sources evolve:
+  1. Refresh runtime if needed: `bash scripts/setup_official_validator.sh`
+  2. Refresh package index: `python3 scripts/rebuild_library_index.py`
+  3. Re-run tests and validation before publishing.

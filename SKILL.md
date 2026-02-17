@@ -93,7 +93,7 @@ Default behavior:
 
 Use `--no-builtin-library` to disable bundled library lookup in lightweight mode.
 Use `--no-follow-imports` to keep lightweight validation scoped to explicit file targets.
-Default refresh source is pinned to `https://github.com/LnYo-Cly/sysmlv2-validator` at commit `1138118afd771d566723c4cd5706a686a6b027fc`.
+Default refresh source is `https://github.com/LnYo-Cly/sysmlv2-validator`.
 Use `SYSML_V2_VALIDATOR_REPO` and `SYSML_V2_VALIDATOR_REF` when you want refresh to build from another repository or revision (for example, your own fork).
 Use `SYSML_V2_VALIDATOR_BACKUP_KEEP` to control local backup retention for refreshed source/library directories (default `1`).
 Use `SYSML_V2_KEEP_BUILD_SRC` to keep build source after refresh (set `1`) or auto-clean it (default `0`).
