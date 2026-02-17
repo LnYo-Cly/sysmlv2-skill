@@ -1,0 +1,4 @@
+interface:
+  display_name: "SysML v2 Guide and Validator"
+  short_description: "Guide, examples, and validation for SysML v2 models"
+  default_prompt: "Use $sysml-v2-guide-validator to validate and improve this SysML v2 model."

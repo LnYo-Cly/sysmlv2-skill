@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+assets/official-validator/build-src/
+assets/official-validator/*.bak.*/
+assets/official-validator/runtime/*.bak.*/

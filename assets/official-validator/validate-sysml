@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUNTIME_DIR="${SCRIPT_DIR}/runtime"
+JAR="${RUNTIME_DIR}/sysmlv2-validator.jar"
+SYSML_LIBRARY="${RUNTIME_DIR}/sysml.library"
+
+if [[ ! -f "${JAR}" ]]; then
+  echo "Error: validator jar not found: ${JAR}" >&2
+  exit 1
+fi
+
+if [[ ! -d "${SYSML_LIBRARY}" ]]; then
+  echo "Error: sysml library not found: ${SYSML_LIBRARY}" >&2
+  exit 1
+fi
+
+if [[ -n "${JAVA_HOME:-}" && -x "${JAVA_HOME}/bin/java" ]]; then
+  JAVA_BIN="${JAVA_HOME}/bin/java"
+elif command -v java >/dev/null 2>&1; then
+  JAVA_BIN="$(command -v java)"
+elif [[ -x "${HOME}/.local/tools/jdk-21/bin/java" ]]; then
+  JAVA_BIN="${HOME}/.local/tools/jdk-21/bin/java"
+else
+  echo "Error: Java 21+ is required to run validator." >&2
+  exit 1
+fi
+
+JAVA_MAJOR="$(${JAVA_BIN} -version 2>&1 | awk -F'[".]' '/version/ {print $2; exit}')"
+if [[ -z "${JAVA_MAJOR}" || ! "${JAVA_MAJOR}" =~ ^[0-9]+$ || "${JAVA_MAJOR}" -lt 21 ]]; then
+  echo "Error: Java 21+ is required; found '${JAVA_MAJOR:-unknown}'." >&2
+  exit 1
+fi
+
+exec "${JAVA_BIN}" -Dsysml.library="${SYSML_LIBRARY}" -jar "${JAR}" "$@"
